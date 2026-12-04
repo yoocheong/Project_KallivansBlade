@@ -41,14 +41,14 @@ public class PlayerInputReader : MonoBehaviour, PlayerControls.IPlayerActions, I
     }
 
     // 액션 맵 입력 끄고 콜백 해제
-    // 해제를 먼저 한 이유는 콜백이 연결돼 있어야 이동값 초기화와 종료 알림이 정상적으로 전달되서이다.
+    // 끄기를 먼저 한 이유는 콜백이 연결돼 있어야 이동값 초기화와 종료 알림이 정상적으로 전달되서이다.
     private void OnDisable()
     {
         _playerControls.Player.Disable();
         _playerControls.Player.RemoveCallbacks(this);
     }
 
-    // 직접 해체
+    // 직접 해제
     private void OnDestroy()
     {
         _playerControls.Dispose();
