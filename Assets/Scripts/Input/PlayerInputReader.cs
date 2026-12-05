@@ -2,26 +2,28 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerInputReader : MonoBehaviour, PlayerControls.IPlayerActions, IMoveInput, ICombatInput, IInteractInput
+public class PlayerInputReader : MonoBehaviour, PlayerControls.IPlayerActions, IMoveInput, ILookInput, ICombatInput, IInteractInput
 {
     // === PlayerControls 필드 ===
     private PlayerControls _playerControls;
 
     // === IMoveInput 누르고 있는 동안 유지되는 값 ===
     public Vector2 Move { get; private set; }
+
+    // === ILookInput 누르고 있는 동안 유지되는 값 ===
     public Vector2 Look { get; private set; }
 
     // === ICombatInput 버튼을 누른 순간 알림 보냄 ===
     public event Action LightAttackPressed;
     public event Action HeavyAttackPressed;
 
-    public event Action GuardStarted;
-    public event Action GuardEnded;
+    public event Action GuardPressed;
+    public event Action GuardReleased;
 
     public event Action ParryPressed;
 
-    public event Action DodgeStarted;
-    public event Action DodgeEnded;
+    public event Action DodgePressed;
+    public event Action DodgeReleased;
 
     public event Action LockOnPressed;
 
@@ -102,11 +104,11 @@ public class PlayerInputReader : MonoBehaviour, PlayerControls.IPlayerActions, I
     {
         if (context.started)
         {
-            GuardStarted?.Invoke();
+            GuardPressed?.Invoke();
         }
         else if (context.canceled)
         {
-            GuardEnded?.Invoke();
+            GuardReleased?.Invoke();
         }
     }
 
@@ -122,11 +124,11 @@ public class PlayerInputReader : MonoBehaviour, PlayerControls.IPlayerActions, I
     {
         if (context.started)
         {
-            DodgeStarted?.Invoke();
+            DodgePressed?.Invoke();
         }
         else if (context.canceled)
         {
-            DodgeEnded?.Invoke();
+            DodgeReleased?.Invoke();
         }
     }
 

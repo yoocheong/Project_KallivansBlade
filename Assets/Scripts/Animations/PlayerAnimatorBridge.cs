@@ -1,14 +1,18 @@
 using UnityEngine;
 
+// 이동 상태를 애니메이터 파라미터로 전달하는 클래스
 public class PlayerAnimatorBridge : MonoBehaviour
 {
-    private static readonly int Speed = Animator.StringToHash("Speed");
+    // === 필드 ===
+    // Speed 파라미터 해시 (매번 문자열 변환하지 않도록 캐싱)
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
     [SerializeField] private float _dampTime = 0.1f;
 
     private Animator _animator;
     private PlayerMotor _playerMotor;
 
+    // 초기화 메서드 (Player에서 Animator, PlayerMotor 참조 설정)
     public void Initialize(Animator animator, PlayerMotor playerMotor)
     {
         _animator = animator;
@@ -17,11 +21,21 @@ public class PlayerAnimatorBridge : MonoBehaviour
 
     private void Update()
     {
+        // Speed 파라미터 반영
+        UpdateMoveAnimation();
+    }
+
+    // 수평 이동 속력을 계산해 애니메이터의 Speed 파라미터에 반영하는 메서드
+    private void UpdateMoveAnimation()
+    {
         Vector3 horizontalVelocity = _playerMotor.HorizontalVelocity;
+        // 낙하 속도 제외
         horizontalVelocity.y = 0;
 
+        // 수평 이동 속력 계산
         float horizontalSpeed = horizontalVelocity.magnitude;
 
-        _animator.SetFloat(Speed, horizontalSpeed, _dampTime, Time.deltaTime);
+        // 애니메이터의 Speed 파라미터에 반영
+        _animator.SetFloat(SpeedHash, horizontalSpeed, _dampTime, Time.deltaTime);
     }
 }

@@ -1,11 +1,14 @@
 using UnityEngine;
 
-[RequireComponent (typeof(CharacterController))]
+// Player 이동, 회전, 중력 처리하는 클래스
+[RequireComponent(typeof(CharacterController))]
 public class PlayerMotor : MonoBehaviour
 {
-    // isGrounded 오류 방지 필드
+    // === 상수 필드 ===
+    // 땅에 붙어있게 하는 수직 속도 (isGrounded 판정 안정화)
     private const float GroundedVerticalVelocity = -2f;
 
+    // === 필드 ===
     [SerializeField] private MovementData _movementData;
 
     private CharacterController _characterController;
@@ -13,9 +16,11 @@ public class PlayerMotor : MonoBehaviour
     // 수평 속도
     private Vector3 _horizontalVelocity;
 
-    // 중력 속도
+    // 수직 속도 (중력)
     private float _verticalVelocity;
 
+
+    // === 프로퍼티 ===
     public Vector3 HorizontalVelocity => _horizontalVelocity;
 
     public bool IsGrounded => _characterController.isGrounded;
@@ -25,45 +30,60 @@ public class PlayerMotor : MonoBehaviour
         _characterController = GetComponent<CharacterController>();
     }
 
-    public void Move(Vector3 velocity)
+    private void Update()
     {
-        _horizontalVelocity = velocity;
+        ApplyGravity();
+
+        MoveCharacter();
     }
 
+    // 수평 속도를 설정하는 메서드 (PlayerLocomotion 에서 설정)
+    public void SetHorizontalVelocity(Vector3 horizontalVelocity)
+    {
+        _horizontalVelocity = horizontalVelocity;
+    }
+
+    // 주어진 방향으로 회전하는 메서드
     public void RotateTowards(Vector3 direction)
     {
         direction.y = 0;
 
+        // 방향이 거의 0이면 회전 안함
         if (direction.sqrMagnitude < 0.0001f)
         {
             return;
         }
 
+        // 이번 프레임에 회전할 최대 각도
         float rotationStep = _movementData.RotationSpeed * Time.deltaTime;
 
+        // 목표 방향 회전값 설정
         Quaternion targetRotation = Quaternion.LookRotation(direction);
-        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, targetRotation, rotationStep);
 
+        // 목표 방향으로 회전 적용
+        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, targetRotation, rotationStep);
     }
 
+    // 중력 설정 메서드
     private void ApplyGravity()
     {
-        if(IsGrounded && _verticalVelocity < 0)
+        // 땅에 있으면 중력 GroundedVerticalVelocity 로 고정
+        if (IsGrounded && _verticalVelocity < 0)
         {
             _verticalVelocity = GroundedVerticalVelocity;
         }
+        // 그 외에는 중력 누적
         else
         {
             _verticalVelocity += _movementData.Gravity * Time.deltaTime;
         }
     }
 
-    private void Update()
+    // 수평, 수직 속도를 합쳐 Player를 실제 이동하는 메서드
+    private void MoveCharacter()
     {
-        ApplyGravity();
+        Vector3 finalVelocity = _horizontalVelocity + Vector3.up * _verticalVelocity;
 
-        Vector3 finalSpeed = _horizontalVelocity + Vector3.up * _verticalVelocity;
-
-        _characterController.Move(finalSpeed * Time.deltaTime);
+        _characterController.Move(finalVelocity * Time.deltaTime);
     }
 }

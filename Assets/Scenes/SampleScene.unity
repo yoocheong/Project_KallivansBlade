@@ -575,8 +575,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1141098982}
-  - component: {fileID: 1141098983}
   - component: {fileID: 1141098984}
+  - component: {fileID: 1141098983}
   - component: {fileID: 1141098985}
   - component: {fileID: 1141098986}
   - component: {fileID: 1141098987}
@@ -699,7 +699,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1141098982}
     m_Modifications:
     - target: {fileID: 70784933556285836, guid: 41dd6f1b95892df43a67d31506651c78, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -943,7 +943,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1709437085358321701, guid: 41dd6f1b95892df43a67d31506651c78, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.02
       objectReference: {fileID: 0}
     - target: {fileID: 1709437085358321701, guid: 41dd6f1b95892df43a67d31506651c78, type: 3}
       propertyPath: m_LocalPosition.z
