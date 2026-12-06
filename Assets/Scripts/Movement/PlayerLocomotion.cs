@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 입력과 카메라 방향으로 이동 방향과 속도룰 결정하는 클래스
+// 입력과 카메라 방향으로 이동 방향과 속도를 결정하는 클래스
 public class PlayerLocomotion : MonoBehaviour
 {
     // === 필드 ===

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Player 이동, 회전, 중력 처리하는 클래스
+// Player 이동, 회전, 중력 처리하고 실제로 적용하는 클래스
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMotor : MonoBehaviour
 {
