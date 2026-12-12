@@ -1,0 +1,30 @@
+public class PlayerContext
+{
+    // === 프로퍼티 ===
+    public IMoveInput MoveInput { get; private set; }
+    public ICameraDirection CameraDirection { get; private set; }
+    public PlayerMotor PlayerMotor { get; private set; }
+    public MovementData MovementData { get; private set; }
+    public PlayerStateMachine PlayerStateMachine { get; private set; }
+    public PlayerLocomotionCalculator PlayerLocomotionCalculator { get; private set; }
+
+    public IPlayerState PlayerIdleState { get; private set; }
+    public IPlayerState PlayerMoveState { get; private set; }
+
+    public void Initialize(IMoveInput moveInput, ICameraDirection cameraDirection, PlayerMotor playerMotor,
+        MovementData movementData, PlayerStateMachine playerStateMachine, PlayerLocomotionCalculator playerLocomotionCalculator)
+    {
+        MoveInput = moveInput;
+        CameraDirection = cameraDirection;
+        PlayerMotor = playerMotor;
+        MovementData = movementData;
+        PlayerStateMachine = playerStateMachine;
+        PlayerLocomotionCalculator = playerLocomotionCalculator;
+    }
+
+    public void RegisterStates(IPlayerState playerIdleState, IPlayerState playerMoveState)
+    {
+        PlayerIdleState = playerIdleState;
+        PlayerMoveState = playerMoveState;
+    }
+}
