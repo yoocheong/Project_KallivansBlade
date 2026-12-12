@@ -18,22 +18,25 @@ public class Player : MonoBehaviour
 
     private PlayerAnimatorBridge _playerAnimatorBridge;
 
+    private IStaminaConsumer _staminaConsumer;
+
     private void Awake()
     {
-        // 이동, 애니메이션에서 함께 사용해서 따로 빼둠
+        // 함께 사용해서 따로 빼둠
         _playerMotor = GetComponent<PlayerMotor>();
 
-        // 이동 초기화
+        // 초기화
         InitializeMovement();
 
         // 애니메이션 초기화
         InitializeAnimation();
     }
 
-    // 이동 초기화 메서드
+    // 초기화 메서드
     private void InitializeMovement()
     {
         _moveInput = GetComponent<IMoveInput>();
+        _staminaConsumer = GetComponent<IStaminaConsumer>();
 
         Camera mainCamera = Camera.main;
         if (mainCamera != null)
@@ -63,6 +66,12 @@ public class Player : MonoBehaviour
             return;
         }
 
+        if (_staminaConsumer == null)
+        {
+            Debug.LogError("IStaminaConsumer is missing", this);
+            return;
+        }
+
         if (_movementData == null)
         {
             Debug.LogError("MovementData is not assigned.", this);
@@ -71,7 +80,7 @@ public class Player : MonoBehaviour
 
         _playerLocomotionCalculator = new PlayerLocomotionCalculator(_cameraDirection, _movementData);
 
-        _playerContext.Initialize(_moveInput, _cameraDirection, _playerMotor, _movementData, _playerStateMachine, _playerLocomotionCalculator);
+        _playerContext.Initialize(_moveInput, _cameraDirection, _playerMotor, _movementData, _playerStateMachine, _playerLocomotionCalculator, _staminaConsumer);
 
         _playerIdleState = new PlayerIdleState(_playerContext);
         _playerMoveState = new PlayerMoveState(_playerContext);
