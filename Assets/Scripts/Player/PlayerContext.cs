@@ -11,8 +11,10 @@ public class PlayerContext
     public IPlayerState PlayerIdleState { get; private set; }
     public IPlayerState PlayerMoveState { get; private set; }
 
-    public void Initialize(IMoveInput moveInput, ICameraDirection cameraDirection, PlayerMotor playerMotor,
-        MovementData movementData, PlayerStateMachine playerStateMachine, PlayerLocomotionCalculator playerLocomotionCalculator)
+    public IStaminaConsumer StaminaConsumer { get; private set; }
+
+    public void Initialize(IMoveInput moveInput, ICameraDirection cameraDirection, PlayerMotor playerMotor, MovementData movementData, 
+        PlayerStateMachine playerStateMachine, PlayerLocomotionCalculator playerLocomotionCalculator, IStaminaConsumer staminaConsumer)
     {
         MoveInput = moveInput;
         CameraDirection = cameraDirection;
@@ -20,6 +22,7 @@ public class PlayerContext
         MovementData = movementData;
         PlayerStateMachine = playerStateMachine;
         PlayerLocomotionCalculator = playerLocomotionCalculator;
+        StaminaConsumer = staminaConsumer;
     }
 
     public void RegisterStates(IPlayerState playerIdleState, IPlayerState playerMoveState)

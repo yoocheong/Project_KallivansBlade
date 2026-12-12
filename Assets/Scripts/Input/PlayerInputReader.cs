@@ -166,5 +166,4 @@ public class PlayerInputReader : MonoBehaviour, PlayerControls.IPlayerActions, I
     { 
 
     }
-
 }
