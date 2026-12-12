@@ -690,7 +690,6 @@ GameObject:
   - component: {fileID: 1141098984}
   - component: {fileID: 1141098983}
   - component: {fileID: 1141098985}
-  - component: {fileID: 1141098986}
   - component: {fileID: 1141098987}
   - component: {fileID: 1141098988}
   m_Layer: 0
@@ -767,18 +766,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMotor
   _movementData: {fileID: 11400000, guid: cda3c595ed4c67f40a65462fb2dfa255, type: 2}
---- !u!114 &1141098986
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1141098981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 96ed1e75cab63de43a64dab197e815bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerLocomotion
 --- !u!114 &1141098987
 MonoBehaviour:
   m_ObjectHideFlags: 0

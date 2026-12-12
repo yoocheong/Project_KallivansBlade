@@ -7,8 +7,14 @@ public class Player : MonoBehaviour
 
     private IMoveInput _moveInput;
     private PlayerMotor _playerMotor;
-    private PlayerLocomotion _playerLocomotion;
     private ICameraDirection _cameraDirection;
+
+    private PlayerStateMachine _playerStateMachine = new PlayerStateMachine();
+    private PlayerContext _playerContext = new PlayerContext();
+    private PlayerLocomotionCalculator _playerLocomotionCalculator;
+
+    private PlayerIdleState _playerIdleState;
+    private PlayerMoveState _playerMoveState;
 
     private PlayerAnimatorBridge _playerAnimatorBridge;
 
@@ -28,7 +34,6 @@ public class Player : MonoBehaviour
     private void InitializeMovement()
     {
         _moveInput = GetComponent<IMoveInput>();
-        _playerLocomotion = GetComponent<PlayerLocomotion>();
 
         Camera mainCamera = Camera.main;
         if (mainCamera != null)
@@ -40,41 +45,39 @@ public class Player : MonoBehaviour
             Debug.LogError("Main Camera not found. Check the MainCamera Tag.", this);
         }
 
-        if (_playerLocomotion == null)
-        {
-            Debug.LogError("PlayerLocomotion is missing.", this);
-            return;
-        }
-
         if (_moveInput == null)
         {
             Debug.LogError("IMoveInput is missing.", this);
-            _playerLocomotion.enabled = false;
             return;
         }
 
         if (_cameraDirection == null)
         {
             Debug.LogError("ICameraDirection is missing.", this);
-            _playerLocomotion.enabled = false;
             return;
         }
 
         if (_playerMotor == null)
         {
             Debug.LogError("PlayerMotor is missing.", this);
-            _playerLocomotion.enabled = false;
             return;
         }
 
         if (_movementData == null)
         {
             Debug.LogError("MovementData is not assigned.", this);
-            _playerLocomotion.enabled = false;
             return;
         }
 
-        _playerLocomotion.Initialize(_moveInput, _cameraDirection, _playerMotor, _movementData);
+        _playerLocomotionCalculator = new PlayerLocomotionCalculator(_cameraDirection, _movementData);
+
+        _playerContext.Initialize(_moveInput, _cameraDirection, _playerMotor, _movementData, _playerStateMachine, _playerLocomotionCalculator);
+
+        _playerIdleState = new PlayerIdleState(_playerContext);
+        _playerMoveState = new PlayerMoveState(_playerContext);
+        _playerContext.RegisterStates(_playerIdleState, _playerMoveState);
+
+        _playerStateMachine.ChangeState(_playerIdleState);
     }
 
     // 애니메이션 초기화 메서드
@@ -105,5 +108,10 @@ public class Player : MonoBehaviour
         }
 
         _playerAnimatorBridge.Initialize(animator, _playerMotor);
+    }
+
+    private void Update()
+    {
+        _playerStateMachine.Tick();
     }
 }
