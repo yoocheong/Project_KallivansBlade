@@ -23,6 +23,12 @@ public class PlayerMoveState : IPlayerState
             return;
         }
 
+        if(_playerContext.SprintInput.IsSprinting && _playerContext.StaminaConsumer.CanConsume())
+        {
+            _playerContext.PlayerStateMachine.ChangeState(_playerContext.PlayerSprintState);
+            return;
+        }
+
         Vector3 moveDirection = _playerContext.PlayerLocomotionCalculator.CalculateMoveDirection(_playerContext.MoveInput.Move);
         _playerContext.PlayerLocomotionCalculator.SaveLastMoveDirection(moveDirection);
 

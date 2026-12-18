@@ -13,8 +13,14 @@ public class PlayerContext
 
     public IStaminaConsumer StaminaConsumer { get; private set; }
 
+    public ISprintInput SprintInput { get; private set; }
+    public IRollRequest RollRequest { get; private set; }
+
+    public IPlayerState PlayerSprintState { get; private set; }
+
     public void Initialize(IMoveInput moveInput, ICameraDirection cameraDirection, PlayerMotor playerMotor, MovementData movementData, 
-        PlayerStateMachine playerStateMachine, PlayerLocomotionCalculator playerLocomotionCalculator, IStaminaConsumer staminaConsumer)
+        PlayerStateMachine playerStateMachine, PlayerLocomotionCalculator playerLocomotionCalculator, IStaminaConsumer staminaConsumer,
+        ISprintInput sprintInput, IRollRequest rollRequest)
     {
         MoveInput = moveInput;
         CameraDirection = cameraDirection;
@@ -23,11 +29,14 @@ public class PlayerContext
         PlayerStateMachine = playerStateMachine;
         PlayerLocomotionCalculator = playerLocomotionCalculator;
         StaminaConsumer = staminaConsumer;
+        SprintInput = sprintInput;
+        RollRequest = rollRequest;
     }
 
-    public void RegisterStates(IPlayerState playerIdleState, IPlayerState playerMoveState)
+    public void RegisterStates(IPlayerState playerIdleState, IPlayerState playerMoveState, IPlayerState playerSprintState)
     {
         PlayerIdleState = playerIdleState;
         PlayerMoveState = playerMoveState;
+        PlayerSprintState = playerSprintState;
     }
 }

@@ -8,6 +8,7 @@ public class PlayerStamina : MonoBehaviour, IStaminaConsumer, IStaminaNotifier
     private float _currentStamina;
     private float _lastUseStaminaTime;
 
+    // === 프로퍼티 ===
     public float CurrentStamina => _currentStamina;
     public float MaxStamina => _staminaData.MaxStamina;
 
@@ -40,7 +41,7 @@ public class PlayerStamina : MonoBehaviour, IStaminaConsumer, IStaminaNotifier
 
         if (Time.time - _lastUseStaminaTime > _staminaData.RecoveryDelay)
         {
-            _currentStamina = Mathf.Min(_currentStamina += _staminaData.RecoveryPerSecondStamina * Time.deltaTime, _staminaData.MaxStamina);
+            _currentStamina = Mathf.Min(_currentStamina + _staminaData.RecoveryPerSecondStamina * Time.deltaTime, _staminaData.MaxStamina);
             StaminaChanged?.Invoke(_currentStamina, _staminaData.MaxStamina);
         }
     }
@@ -60,11 +61,9 @@ public class PlayerStamina : MonoBehaviour, IStaminaConsumer, IStaminaNotifier
     // 스태미나 소모 메서드
     public void Consume(float amount)
     {
-        if (CanConsume())
-        {
-            _currentStamina = Mathf.Max(_currentStamina -= amount, 0);
-            _lastUseStaminaTime = Time.time;
-            StaminaChanged?.Invoke(_currentStamina, _staminaData.MaxStamina);
-        }
+        _currentStamina = Mathf.Max(_currentStamina - amount, 0);
+        _lastUseStaminaTime = Time.time;
+        StaminaChanged?.Invoke(_currentStamina, _staminaData.MaxStamina);
     }
+
 }

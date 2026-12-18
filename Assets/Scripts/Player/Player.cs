@@ -15,10 +15,14 @@ public class Player : MonoBehaviour
 
     private PlayerIdleState _playerIdleState;
     private PlayerMoveState _playerMoveState;
+    private PlayerSprintState _playerSprintState;
 
     private PlayerAnimatorBridge _playerAnimatorBridge;
 
     private IStaminaConsumer _staminaConsumer;
+
+    private ISprintInput _sprintInput;
+    private IRollRequest _rollRequest;
 
     private void Awake()
     {
@@ -37,6 +41,8 @@ public class Player : MonoBehaviour
     {
         _moveInput = GetComponent<IMoveInput>();
         _staminaConsumer = GetComponent<IStaminaConsumer>();
+        _sprintInput = GetComponent<ISprintInput>();
+        _rollRequest = GetComponent<IRollRequest>();
 
         Camera mainCamera = Camera.main;
         if (mainCamera != null)
@@ -68,7 +74,7 @@ public class Player : MonoBehaviour
 
         if (_staminaConsumer == null)
         {
-            Debug.LogError("IStaminaConsumer is missing", this);
+            Debug.LogError("IStaminaConsumer is missing.", this);
             return;
         }
 
@@ -78,13 +84,27 @@ public class Player : MonoBehaviour
             return;
         }
 
+        if (_sprintInput == null)
+        {
+            Debug.LogError("ISprintInput is missing.", this);
+            return;
+        }
+
+        if (_rollRequest == null)
+        {
+            Debug.LogError("IRollRequest is missing.", this);
+            return;
+        }
+
         _playerLocomotionCalculator = new PlayerLocomotionCalculator(_cameraDirection, _movementData);
 
-        _playerContext.Initialize(_moveInput, _cameraDirection, _playerMotor, _movementData, _playerStateMachine, _playerLocomotionCalculator, _staminaConsumer);
+        _playerContext.Initialize(_moveInput, _cameraDirection, _playerMotor, _movementData, _playerStateMachine, 
+            _playerLocomotionCalculator, _staminaConsumer, _sprintInput, _rollRequest);
 
         _playerIdleState = new PlayerIdleState(_playerContext);
         _playerMoveState = new PlayerMoveState(_playerContext);
-        _playerContext.RegisterStates(_playerIdleState, _playerMoveState);
+        _playerSprintState = new PlayerSprintState(_playerContext);
+        _playerContext.RegisterStates(_playerIdleState, _playerMoveState, _playerSprintState);
 
         _playerStateMachine.ChangeState(_playerIdleState);
     }
