@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10cf77ea956e7ca4faaa63eff1fb8891, type: 3}
   m_Name: StaminaData
   m_EditorClassIdentifier: Assembly-CSharp::StaminaData
-  _maxStamina: 50
+  _maxStamina: 100
   _recoveryPerSecondStamina: 2.5
   _recoveryDelay: 1

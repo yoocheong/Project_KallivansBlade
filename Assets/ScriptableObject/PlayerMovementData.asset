@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: PlayerMovementData
   m_EditorClassIdentifier: Assembly-CSharp::MovementData
   _walkSpeed: 3
-  _sprintSpeed: 8
+  _sprintSpeed: 5
+  _sprintStaminaCostPerSecond: 5
   _rotationSpeed: 600
   _acceleration: 20
   _gravity: -20
