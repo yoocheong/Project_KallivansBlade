@@ -77,6 +77,7 @@ public class DodgeSprintInterpreter : MonoBehaviour, ISprintInput, IRollRequest
         {
             return;
         }
+
         if (Time.time - _pressStartTime < _dodgeSprintData.HoldThreshold)
         {
             _rollRequestTime = Time.time;

@@ -17,6 +17,12 @@ public class PlayerIdleState : IPlayerState
 
     public void Tick()
     {
+        if (_playerContext.StaminaConsumer.CanConsume() && _playerContext.RollRequest.TryConsumeRollRequest())
+        {
+            _playerContext.PlayerStateMachine.ChangeState(_playerContext.PlayerRollState);
+            return;
+        }
+
         Vector3 velocity = _playerContext.PlayerLocomotionCalculator.UpdateVelocity(0f);
         _playerContext.PlayerMotor.SetHorizontalVelocity(velocity);
 

@@ -18,13 +18,17 @@ public class PlayerSprintState : IPlayerState
 
     public void Tick()
     {
+        if (_playerContext.StaminaConsumer.CanConsume() && _playerContext.RollRequest.TryConsumeRollRequest())
+        {
+            _playerContext.PlayerStateMachine.ChangeState(_playerContext.PlayerRollState);
+            return;
+        }
+
         if (_playerContext.MoveInput.Move == Vector2.zero)
         {
             _playerContext.PlayerStateMachine.ChangeState(_playerContext.PlayerIdleState);
             return;
         }
-
-        // 구르기 넣을 자리
 
         if (!_playerContext.SprintInput.IsSprinting)
         {

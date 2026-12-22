@@ -40,4 +40,9 @@ public class PlayerLocomotionCalculator
 
         return _lastMoveDirection * _currentSpeed;
     }
+
+    public void SetCurrentSpeed(float speed)
+    {
+        _currentSpeed = speed;
+    }
 }

@@ -4,6 +4,7 @@ public class Player : MonoBehaviour
 {
     // === 필드 ===
     [SerializeField] private MovementData _movementData;
+    [SerializeField] private RollData _rollData;
 
     private IMoveInput _moveInput;
     private PlayerMotor _playerMotor;
@@ -16,13 +17,17 @@ public class Player : MonoBehaviour
     private PlayerIdleState _playerIdleState;
     private PlayerMoveState _playerMoveState;
     private PlayerSprintState _playerSprintState;
+    private PlayerRollState _playerRollState;
 
     private PlayerAnimatorBridge _playerAnimatorBridge;
+    private IPlayerActionAnimator _playerActionAnimator;
 
     private IStaminaConsumer _staminaConsumer;
 
     private ISprintInput _sprintInput;
     private IRollRequest _rollRequest;
+
+    private IInvincibility _invincibility;
 
     private void Awake()
     {
@@ -43,6 +48,8 @@ public class Player : MonoBehaviour
         _staminaConsumer = GetComponent<IStaminaConsumer>();
         _sprintInput = GetComponent<ISprintInput>();
         _rollRequest = GetComponent<IRollRequest>();
+        _invincibility = GetComponent<IInvincibility>();
+        _playerActionAnimator = GetComponent<IPlayerActionAnimator>();
 
         Camera mainCamera = Camera.main;
         if (mainCamera != null)
@@ -96,15 +103,34 @@ public class Player : MonoBehaviour
             return;
         }
 
+        if (_rollData == null)
+        {
+            Debug.LogError("RollData is not assigned.", this);
+            return;
+        }
+
+        if (_invincibility == null)
+        {
+            Debug.LogError("Invincibility is missing.", this);
+            return;
+        }
+
+        if (_playerActionAnimator == null)
+        {
+            Debug.LogError("PlayerActionAnimator is missing.", this);
+            return;
+        }
+
         _playerLocomotionCalculator = new PlayerLocomotionCalculator(_cameraDirection, _movementData);
 
         _playerContext.Initialize(_moveInput, _cameraDirection, _playerMotor, _movementData, _playerStateMachine, 
-            _playerLocomotionCalculator, _staminaConsumer, _sprintInput, _rollRequest);
+            _playerLocomotionCalculator, _staminaConsumer, _sprintInput, _rollRequest, _rollData, _invincibility, _playerActionAnimator);
 
         _playerIdleState = new PlayerIdleState(_playerContext);
         _playerMoveState = new PlayerMoveState(_playerContext);
         _playerSprintState = new PlayerSprintState(_playerContext);
-        _playerContext.RegisterStates(_playerIdleState, _playerMoveState, _playerSprintState);
+        _playerRollState = new PlayerRollState(_playerContext);
+        _playerContext.RegisterStates(_playerIdleState, _playerMoveState, _playerSprintState, _playerRollState);
 
         _playerStateMachine.ChangeState(_playerIdleState);
     }

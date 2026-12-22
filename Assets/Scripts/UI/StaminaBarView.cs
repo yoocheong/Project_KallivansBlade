@@ -15,20 +15,24 @@ public class StaminaBarView : MonoBehaviour
         {
             Debug.LogError("GameObject is not assigned.", this);
             enabled = false;
+            return;
+        }
+
+        _staminaNotifier = _staminaSource.GetComponent<IStaminaNotifier>();
+
+        if (_staminaNotifier == null)
+        {
+            Debug.LogError("IStaminaNotifier is missing.", this);
+            enabled = false;
+            return;
         }
 
         if (_fillImage == null)
         {
             Debug.LogError("Image is not assigned.", this);
             enabled = false;
+            return;
         }
-
-        _staminaNotifier = _staminaSource.GetComponent<IStaminaNotifier>();
-    }
-
-    private void Start()
-    {
-        UpdateFill(_staminaNotifier.CurrentStamina, _staminaNotifier.MaxStamina);
     }
 
     private void OnEnable()
@@ -36,9 +40,17 @@ public class StaminaBarView : MonoBehaviour
         _staminaNotifier.StaminaChanged += OnStaminaChanged;
     }
 
+    private void Start()
+    {
+        UpdateFill(_staminaNotifier.CurrentStamina, _staminaNotifier.MaxStamina);
+    }
+
     private void OnDisable()
     {
-        _staminaNotifier.StaminaChanged -= OnStaminaChanged;
+        if (_staminaNotifier != null)
+        {
+            _staminaNotifier.StaminaChanged -= OnStaminaChanged;
+        }
     }
 
     private void OnStaminaChanged(float current, float max)

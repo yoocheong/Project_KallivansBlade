@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovementData
   _walkSpeed: 3
   _sprintSpeed: 5
-  _sprintStaminaCostPerSecond: 5
+  _sprintStaminaCostPerSecond: 10
   _rotationSpeed: 600
   _acceleration: 20
   _gravity: -20

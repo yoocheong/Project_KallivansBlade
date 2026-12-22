@@ -23,7 +23,18 @@ public class PlayerMotor : MonoBehaviour
     // === 프로퍼티 ===
     public Vector3 HorizontalVelocity => _horizontalVelocity;
 
+    public Vector3 Forward {
+        get
+        {
+            Vector3 forward = transform.forward;
+            forward.y = 0;
+            forward.Normalize();
+            return forward;
+        }
+    }
+
     public bool IsGrounded => _characterController.isGrounded;
+
 
     private void Awake()
     {
@@ -85,5 +96,17 @@ public class PlayerMotor : MonoBehaviour
         Vector3 finalVelocity = _horizontalVelocity + Vector3.up * _verticalVelocity;
 
         _characterController.Move(finalVelocity * Time.deltaTime);
+    }
+
+    public void SnapRotation(Vector3 direction)
+    {
+        direction.y = 0;
+
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            return;
+        }
+
+        transform.rotation = Quaternion.LookRotation(direction);
     }
 }
