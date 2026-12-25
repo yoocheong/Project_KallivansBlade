@@ -35,6 +35,7 @@ public class StaminaBarView : MonoBehaviour
         }
     }
 
+    // 이벤트 구독
     private void OnEnable()
     {
         _staminaNotifier.StaminaChanged += OnStaminaChanged;
@@ -45,6 +46,7 @@ public class StaminaBarView : MonoBehaviour
         UpdateFill(_staminaNotifier.CurrentStamina, _staminaNotifier.MaxStamina);
     }
 
+    // 이벤트 구독 해제
     private void OnDisable()
     {
         if (_staminaNotifier != null)
@@ -53,11 +55,13 @@ public class StaminaBarView : MonoBehaviour
         }
     }
 
+    // 스태미나가 바뀌면 호출되는 메서드
     private void OnStaminaChanged(float current, float max)
     {
         UpdateFill(current, max);
     }
 
+    // 실제 적용 메서드
     private void UpdateFill(float current, float max)
     {
         _fillImage.fillAmount = current / max;

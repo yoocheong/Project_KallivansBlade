@@ -24,6 +24,7 @@ public class PlayerContext
 
     public IPlayerActionAnimator PlayerActionAnimator { get; private set; }
 
+    // 초기화 메서드
     public void Initialize(IMoveInput moveInput, ICameraDirection cameraDirection, PlayerMotor playerMotor, MovementData movementData, 
         PlayerStateMachine playerStateMachine, PlayerLocomotionCalculator playerLocomotionCalculator, IStaminaConsumer staminaConsumer,
         ISprintInput sprintInput, IRollRequest rollRequest, RollData rollData, IInvincibility invincibility, IPlayerActionAnimator playerActionAnimator)
@@ -42,6 +43,7 @@ public class PlayerContext
         PlayerActionAnimator = playerActionAnimator;
     }
 
+    // 초기화 메서드
     public void RegisterStates(IPlayerState playerIdleState, IPlayerState playerMoveState, IPlayerState playerSprintState, IPlayerState playerRollState)
     {
         PlayerIdleState = playerIdleState;

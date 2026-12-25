@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 10cf77ea956e7ca4faaa63eff1fb8891, type: 3}
-  m_Name: StaminaData
+  m_Name: PlayerStaminaData
   m_EditorClassIdentifier: Assembly-CSharp::StaminaData
   _maxStamina: 50
   _recoveryPerSecondStamina: 20

@@ -34,11 +34,13 @@ public class PlayerStamina : MonoBehaviour, IStaminaConsumer, IStaminaNotifier
     // 스태미나 회복 메서드
     private void RecoverStamina()
     {
+        // 현재 스태미나가 최댓값을 넘으면 return
         if (_currentStamina >= _staminaData.MaxStamina)
         {
             return;
         }
 
+        // 회복 대기 시간 지나면 회복
         if (Time.time - _lastUseStaminaTime > _staminaData.RecoveryDelay)
         {
             _currentStamina = Mathf.Min(_currentStamina + _staminaData.RecoveryPerSecondStamina * Time.deltaTime, _staminaData.MaxStamina);

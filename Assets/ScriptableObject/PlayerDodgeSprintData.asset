@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93f0a02dc526bb64b908e3522f3fe38a, type: 3}
-  m_Name: DodgeSprintData
+  m_Name: PlayerDodgeSprintData
   m_EditorClassIdentifier: Assembly-CSharp::DodgeSprintData
   _holdThreshold: 0.25
   _rollBufferTime: 0.2

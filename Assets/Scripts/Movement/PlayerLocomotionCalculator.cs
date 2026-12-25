@@ -29,11 +29,13 @@ public class PlayerLocomotionCalculator
         return moveDirection;
     }
 
+    // 마지막 이동 방향 저장하는 메서드
     public void SaveLastMoveDirection(Vector3 moveDirection)
     {
         _lastMoveDirection = moveDirection;
     }
 
+    // 가감속해서 이동 방향에 곱해 반환하는 메서드
     public Vector3 UpdateVelocity(float targetSpeed)
     {
         _currentSpeed = Mathf.MoveTowards(_currentSpeed, targetSpeed, _movementData.Acceleration * Time.deltaTime);

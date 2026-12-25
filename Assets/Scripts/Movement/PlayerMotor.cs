@@ -75,6 +75,18 @@ public class PlayerMotor : MonoBehaviour
         this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, targetRotation, rotationStep);
     }
 
+    public void SnapRotation(Vector3 direction)
+    {
+        direction.y = 0;
+
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            return;
+        }
+
+        transform.rotation = Quaternion.LookRotation(direction);
+    }
+
     // 중력 설정 메서드
     private void ApplyGravity()
     {
@@ -96,17 +108,5 @@ public class PlayerMotor : MonoBehaviour
         Vector3 finalVelocity = _horizontalVelocity + Vector3.up * _verticalVelocity;
 
         _characterController.Move(finalVelocity * Time.deltaTime);
-    }
-
-    public void SnapRotation(Vector3 direction)
-    {
-        direction.y = 0;
-
-        if (direction.sqrMagnitude < 0.0001f)
-        {
-            return;
-        }
-
-        transform.rotation = Quaternion.LookRotation(direction);
     }
 }
