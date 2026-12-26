@@ -17,6 +17,12 @@ public class PlayerMoveState : IPlayerState
 
     public void Tick()
     {
+        if (_playerContext.StaminaConsumer.CanConsume() && _playerContext.AttackRequest.HasRequest)
+        {
+            _playerContext.PlayerStateMachine.ChangeState(_playerContext.PlayerAttackState);
+            return;
+        }
+
         // 스태미나를 사용할 수 있고, 구르기 요청이 참이라면 현재 상태를 구르기 상태로 변경한다.
         if (_playerContext.StaminaConsumer.CanConsume() && _playerContext.RollRequest.TryConsumeRollRequest())
         {

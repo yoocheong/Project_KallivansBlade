@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaminaData
   _maxStamina: 50
   _recoveryPerSecondStamina: 20
-  _recoveryDelay: 1
+  _recoveryDelay: 1.25

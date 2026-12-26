@@ -9,11 +9,15 @@ public class PlayerContext
 
     public MovementData MovementData { get; private set; }
     public RollData RollData { get; private set; }
+    public AttackData AttackData { get; private set; }
+
+    public IAttackRequest AttackRequest { get; private set; }
 
     public IPlayerState PlayerIdleState { get; private set; }
     public IPlayerState PlayerMoveState { get; private set; }
     public IPlayerState PlayerSprintState { get; private set; }
     public IPlayerState PlayerRollState { get; private set; }
+    public IPlayerState PlayerAttackState { get; private set; }
 
     public IStaminaConsumer StaminaConsumer { get; private set; }
 
@@ -27,7 +31,8 @@ public class PlayerContext
     // 초기화 메서드
     public void Initialize(IMoveInput moveInput, ICameraDirection cameraDirection, PlayerMotor playerMotor, MovementData movementData, 
         PlayerStateMachine playerStateMachine, PlayerLocomotionCalculator playerLocomotionCalculator, IStaminaConsumer staminaConsumer,
-        ISprintInput sprintInput, IRollRequest rollRequest, RollData rollData, IInvincibility invincibility, IPlayerActionAnimator playerActionAnimator)
+        ISprintInput sprintInput, IRollRequest rollRequest, RollData rollData, IInvincibility invincibility, IPlayerActionAnimator playerActionAnimator,
+        IAttackRequest attackRequest, AttackData attackData)
     {
         MoveInput = moveInput;
         CameraDirection = cameraDirection;
@@ -41,14 +46,18 @@ public class PlayerContext
         RollData = rollData;
         Invincibility = invincibility;
         PlayerActionAnimator = playerActionAnimator;
+        AttackRequest = attackRequest;
+        AttackData = attackData;
     }
 
     // 초기화 메서드
-    public void RegisterStates(IPlayerState playerIdleState, IPlayerState playerMoveState, IPlayerState playerSprintState, IPlayerState playerRollState)
+    public void RegisterStates(IPlayerState playerIdleState, IPlayerState playerMoveState, 
+        IPlayerState playerSprintState, IPlayerState playerRollState, IPlayerState playerAttackState)
     {
         PlayerIdleState = playerIdleState;
         PlayerMoveState = playerMoveState;
         PlayerSprintState = playerSprintState;
         PlayerRollState = playerRollState;
+        PlayerAttackState = playerAttackState;
     }
 }

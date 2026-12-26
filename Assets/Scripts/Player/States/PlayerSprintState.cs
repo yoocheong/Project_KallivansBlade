@@ -18,6 +18,12 @@ public class PlayerSprintState : IPlayerState
 
     public void Tick()
     {
+        if (_playerContext.StaminaConsumer.CanConsume() && _playerContext.AttackRequest.HasRequest)
+        {
+            _playerContext.PlayerStateMachine.ChangeState(_playerContext.PlayerAttackState);
+            return;
+        }
+
         if (_playerContext.StaminaConsumer.CanConsume() && _playerContext.RollRequest.TryConsumeRollRequest())
         {
             _playerContext.PlayerStateMachine.ChangeState(_playerContext.PlayerRollState);

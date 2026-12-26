@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0a0a72ee89236d44876f5877eb94ba0, type: 3}
   m_Name: PlayerRollData
   m_EditorClassIdentifier: Assembly-CSharp::RollData
-  _rollDuration: 1.167
+  _rollDuration: 0.5
   _rollSpeed: 8
   _rollSpeedCurve:
     serializedVersion: 2

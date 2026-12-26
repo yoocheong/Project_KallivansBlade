@@ -948,6 +948,7 @@ GameObject:
   - component: {fileID: 1141098989}
   - component: {fileID: 1141098990}
   - component: {fileID: 1141098991}
+  - component: {fileID: 1141098992}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1036,6 +1037,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _movementData: {fileID: 11400000, guid: cda3c595ed4c67f40a65462fb2dfa255, type: 2}
   _rollData: {fileID: 11400000, guid: 2ec05c51169e86641a7b7f94a175d0d2, type: 2}
+  _attackData: {fileID: 11400000, guid: 03366a21f9dfb3f478b8a923160a56ed, type: 2}
 --- !u!114 &1141098988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1087,6 +1089,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92aff83c23d162c4ca982521efdaf8da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInvincibility
+--- !u!114 &1141098992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1141098981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84a67e81a2c3889408b1fdfcc5e0520d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackInputBuffer
+  _bufferTime: 0.6
 --- !u!1001 &1173681401
 PrefabInstance:
   m_ObjectHideFlags: 0
