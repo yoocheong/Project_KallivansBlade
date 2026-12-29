@@ -64,7 +64,7 @@ public class PlayerRollState : IPlayerState
         if (_playerContext.MoveInput.Move == Vector2.zero)
         {
             _rollDirection = -_playerContext.PlayerMotor.Forward;
-            _playerContext.PlayerActionAnimator.PlayBackstep();
+            _playerContext.DodgeAnimator.PlayBackstep();
             _isBackstep = true;
         }
         else 
@@ -83,7 +83,7 @@ public class PlayerRollState : IPlayerState
 
         if (!_isBackstep)
         {
-            _playerContext.PlayerActionAnimator.PlayRoll();
+            _playerContext.DodgeAnimator.PlayRoll();
         }
     }
 

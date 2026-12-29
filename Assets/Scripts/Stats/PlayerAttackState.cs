@@ -8,6 +8,7 @@ public class PlayerAttackState : IPlayerState
 
     private AttackStepData _currentStep;
     private float _elapsedTime;
+    private int _currentComboIndex;
 
     public PlayerAttackState(PlayerContext playerContext)
     {
@@ -16,6 +17,7 @@ public class PlayerAttackState : IPlayerState
 
     public void Enter()
     {
+        _currentComboIndex = 0;
         Debug.Log("공격 시작");
         BeginStep();
     }
@@ -23,7 +25,14 @@ public class PlayerAttackState : IPlayerState
     public void Tick()
     {
         _elapsedTime += Time.deltaTime;
-        
+        float progress = Mathf.Clamp01(_elapsedTime / _currentStep._attackDuration);
+
+        if (_playerContext.StaminaConsumer.CanConsume() && progress >= _currentStep._comboStartRatio && _playerContext.AttackRequest.HasRequest)
+        {
+            ComboAttack();
+        }
+
+
         _playerContext.PlayerMotor.SetHorizontalVelocity(_playerContext.PlayerMotor.Forward * _currentStep._stepSpeed);
 
         if (_elapsedTime >= _currentStep._attackDuration)
@@ -53,13 +62,27 @@ public class PlayerAttackState : IPlayerState
 
         if (_currentAttackType == AttackType.heavyAttack)
         {
+            _currentComboIndex = -1;
             _currentStep = _playerContext.AttackData.HeavyAttackStep;
+            _playerContext.AttackAnimator.PlayHeavyAttack();
         }
         else
         {
-            _currentStep = _playerContext.AttackData.LightAttackSteps[0];
+            _currentStep = _playerContext.AttackData.LightAttackSteps[_currentComboIndex];
+            _playerContext.AttackAnimator.PlayLightAttack(_currentComboIndex);
         }
 
         _playerContext.StaminaConsumer.Consume(_currentStep._staminaCost);
+    }
+
+    private void ComboAttack()
+    {
+        if (_currentComboIndex == 2)
+        {
+            return;
+        }
+
+        _currentComboIndex++;
+        BeginStep();
     }
 }

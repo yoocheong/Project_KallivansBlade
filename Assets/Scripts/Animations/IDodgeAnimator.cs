@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public interface IPlayerActionAnimator
+public interface IDodgeAnimator
 {
     public void PlayRoll();
     public void PlayBackstep();

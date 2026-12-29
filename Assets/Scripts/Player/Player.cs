@@ -24,7 +24,8 @@ public class Player : MonoBehaviour
     private PlayerAttackState _playerAttackState;
 
     private PlayerAnimatorBridge _playerAnimatorBridge;
-    private IPlayerActionAnimator _playerActionAnimator;
+    private IDodgeAnimator _dodgeAnimator;
+    private IAttackAnimator _attackAnimator;
 
     private IStaminaConsumer _staminaConsumer;
 
@@ -53,8 +54,9 @@ public class Player : MonoBehaviour
         _sprintInput = GetComponent<ISprintInput>();
         _rollRequest = GetComponent<IRollRequest>();
         _invincibility = GetComponent<IInvincibility>();
-        _playerActionAnimator = GetComponent<IPlayerActionAnimator>();
+        _dodgeAnimator = GetComponent<IDodgeAnimator>();
         _attackRequest = GetComponent<IAttackRequest>();
+        _attackAnimator = GetComponent<IAttackAnimator>();
 
         Camera mainCamera = Camera.main;
         if (mainCamera != null)
@@ -120,9 +122,9 @@ public class Player : MonoBehaviour
             return;
         }
 
-        if (_playerActionAnimator == null)
+        if (_dodgeAnimator == null)
         {
-            Debug.LogError("PlayerActionAnimator is missing.", this);
+            Debug.LogError("IDodgeAnimator is missing.", this);
             return;
         }
 
@@ -138,11 +140,17 @@ public class Player : MonoBehaviour
             return;
         }
 
+        if (_attackAnimator == null)
+        {
+            Debug.LogError("AttackAnimator is missing.", this);
+            return;
+        }
+
         _playerLocomotionCalculator = new PlayerLocomotionCalculator(_cameraDirection, _movementData);
 
         _playerContext.Initialize(_moveInput, _cameraDirection, _playerMotor, _movementData, _playerStateMachine, 
             _playerLocomotionCalculator, _staminaConsumer, _sprintInput, _rollRequest, _rollData, _invincibility,
-            _playerActionAnimator, _attackRequest, _attackData);
+            _dodgeAnimator, _attackRequest, _attackData, _attackAnimator);
 
         _playerIdleState = new PlayerIdleState(_playerContext);
         _playerMoveState = new PlayerMoveState(_playerContext);

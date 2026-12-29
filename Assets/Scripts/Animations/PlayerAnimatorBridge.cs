@@ -1,15 +1,16 @@
 using UnityEngine;
 
 // 이동 상태를 애니메이터 파라미터로 전달하는 클래스
-public class PlayerAnimatorBridge : MonoBehaviour, IPlayerActionAnimator
+public class PlayerAnimatorBridge : MonoBehaviour, IDodgeAnimator, IAttackAnimator
 {
     // === 필드 ===
-    // Speed 파라미터 해시 (매번 문자열 변환하지 않도록 캐싱)
+    // 파라미터 해시 (매번 문자열 변환하지 않도록 캐싱)
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
-    // Roll 파라미터 해시 (매번 문자열 변환하지 않도록 캐싱)
     private static readonly int RollHash = Animator.StringToHash("Roll");
-    // Backstep 파라미터 해시 (매번 문자열 변환하지 않도록 캐싱)
     private static readonly int BackstepHash = Animator.StringToHash("Backstep");
+    private static readonly int ComboIndexHash = Animator.StringToHash("ComboIndex");
+    private static readonly int LightAttackHash = Animator.StringToHash("LightAttack");
+    private static readonly int HeavyAttackHash = Animator.StringToHash("HeavyAttack");
 
     [SerializeField] private float _dampTime = 0.1f;
 
@@ -51,5 +52,16 @@ public class PlayerAnimatorBridge : MonoBehaviour, IPlayerActionAnimator
     public void PlayRoll()
     {
         _animator.SetTrigger(RollHash);
+    }
+
+    public void PlayLightAttack(int comboIndex)
+    {
+        _animator.SetInteger(ComboIndexHash, comboIndex);
+        _animator.SetTrigger(LightAttackHash);
+    }
+
+    public void PlayHeavyAttack()
+    {
+        _animator.SetTrigger(HeavyAttackHash);
     }
 }

@@ -26,13 +26,14 @@ public class PlayerContext
 
     public IInvincibility Invincibility { get; private set; }
 
-    public IPlayerActionAnimator PlayerActionAnimator { get; private set; }
+    public IDodgeAnimator DodgeAnimator { get; private set; }
+    public IAttackAnimator AttackAnimator { get; private set; }
 
     // 초기화 메서드
     public void Initialize(IMoveInput moveInput, ICameraDirection cameraDirection, PlayerMotor playerMotor, MovementData movementData, 
         PlayerStateMachine playerStateMachine, PlayerLocomotionCalculator playerLocomotionCalculator, IStaminaConsumer staminaConsumer,
-        ISprintInput sprintInput, IRollRequest rollRequest, RollData rollData, IInvincibility invincibility, IPlayerActionAnimator playerActionAnimator,
-        IAttackRequest attackRequest, AttackData attackData)
+        ISprintInput sprintInput, IRollRequest rollRequest, RollData rollData, IInvincibility invincibility, IDodgeAnimator dodgeAnimator,
+        IAttackRequest attackRequest, AttackData attackData, IAttackAnimator attackAnimator)
     {
         MoveInput = moveInput;
         CameraDirection = cameraDirection;
@@ -45,9 +46,10 @@ public class PlayerContext
         RollRequest = rollRequest;
         RollData = rollData;
         Invincibility = invincibility;
-        PlayerActionAnimator = playerActionAnimator;
+        DodgeAnimator = dodgeAnimator;
         AttackRequest = attackRequest;
         AttackData = attackData;
+        AttackAnimator = attackAnimator;
     }
 
     // 초기화 메서드

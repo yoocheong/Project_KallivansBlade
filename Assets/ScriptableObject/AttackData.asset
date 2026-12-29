@@ -20,7 +20,7 @@ MonoBehaviour:
     _staminaCost: 10
     _hitStartRatio: 0.6
     _hitEndRatio: 1.2
-    _comboStartRatio: 1.7
+    _comboStartRatio: 0.7
     _stepSpeed: 1
   - _attackDuration: 1.1
     _bonusAttackDamage: 4
@@ -28,7 +28,7 @@ MonoBehaviour:
     _staminaCost: 10
     _hitStartRatio: 0
     _hitEndRatio: 0
-    _comboStartRatio: 0
+    _comboStartRatio: 0.5
     _stepSpeed: 3
   - _attackDuration: 1.4
     _bonusAttackDamage: 5
@@ -36,7 +36,7 @@ MonoBehaviour:
     _staminaCost: 10
     _hitStartRatio: 0
     _hitEndRatio: 0
-    _comboStartRatio: 0
+    _comboStartRatio: 0.7
     _stepSpeed: 3
   _heavyAttackStep:
     _attackDuration: 1
@@ -45,5 +45,5 @@ MonoBehaviour:
     _staminaCost: 15
     _hitStartRatio: 0.2
     _hitEndRatio: 0.8
-    _comboStartRatio: 0
+    _comboStartRatio: 0.5
     _stepSpeed: 99
