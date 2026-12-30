@@ -14,30 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   _baseDamage: 0
   _lightAttackSteps:
-  - _attackDuration: 2.4
+  - _attackDuration: 1.4
     _bonusAttackDamage: 3
     _damageMultiplier: 0
     _staminaCost: 10
     _hitStartRatio: 0.6
     _hitEndRatio: 1.2
-    _comboStartRatio: 0.7
-    _stepSpeed: 1
-  - _attackDuration: 1.1
+    _comboStartRatio: 0.8
+    _stepSpeed: 0
+  - _attackDuration: 1.033
     _bonusAttackDamage: 4
     _damageMultiplier: 0
     _staminaCost: 10
     _hitStartRatio: 0
     _hitEndRatio: 0
-    _comboStartRatio: 0.5
-    _stepSpeed: 3
-  - _attackDuration: 1.4
+    _comboStartRatio: 0.7
+    _stepSpeed: 0
+  - _attackDuration: 1.5
     _bonusAttackDamage: 5
     _damageMultiplier: 0
     _staminaCost: 10
     _hitStartRatio: 0
     _hitEndRatio: 0
-    _comboStartRatio: 0.7
-    _stepSpeed: 3
+    _comboStartRatio: 0
+    _stepSpeed: 0
   _heavyAttackStep:
     _attackDuration: 1
     _bonusAttackDamage: 0

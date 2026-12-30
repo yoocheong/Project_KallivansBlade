@@ -18,7 +18,6 @@ public class PlayerAttackState : IPlayerState
     public void Enter()
     {
         _currentComboIndex = 0;
-        Debug.Log("공격 시작");
         BeginStep();
     }
 
@@ -31,7 +30,6 @@ public class PlayerAttackState : IPlayerState
         {
             ComboAttack();
         }
-
 
         _playerContext.PlayerMotor.SetHorizontalVelocity(_playerContext.PlayerMotor.Forward * _currentStep._stepSpeed);
 
@@ -50,7 +48,6 @@ public class PlayerAttackState : IPlayerState
 
     public void Exit()
     {
-        Debug.Log("공격 끝");
         _playerContext.PlayerLocomotionCalculator.SetCurrentSpeed(0f);
     }
 
@@ -85,4 +82,9 @@ public class PlayerAttackState : IPlayerState
         _currentComboIndex++;
         BeginStep();
     }
+
+    //public int CalculateDamage()
+    //{
+    //
+    //}
 }
