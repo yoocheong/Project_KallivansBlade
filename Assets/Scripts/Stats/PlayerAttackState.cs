@@ -70,6 +70,9 @@ public class PlayerAttackState : IPlayerState
         }
 
         _playerContext.StaminaConsumer.Consume(_currentStep._staminaCost);
+
+        float a = CalculateDamage();
+        Debug.Log(a);
     }
 
     private void ComboAttack()
@@ -83,8 +86,12 @@ public class PlayerAttackState : IPlayerState
         BeginStep();
     }
 
-    //public int CalculateDamage()
-    //{
-    //
-    //}
+    public float CalculateDamage()
+    {
+        float swordDamage = _playerContext.SwordDamage.GetEquippedSwordDamage();
+        
+        float totalDamage = _currentStep._damageMultiplier * swordDamage;
+
+        return totalDamage;
+    }
 }

@@ -1373,6 +1373,7 @@ GameObject:
   - component: {fileID: 1844666929}
   - component: {fileID: 1844666928}
   - component: {fileID: 1844666927}
+  - component: {fileID: 1844666936}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1526,6 +1527,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7f0553c75345a546bebf3a2992c0a61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputReader
+--- !u!114 &1844666936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844666925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 731e358a40d719e45b9df39b75c012f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwordDamage
+  _swordData: {fileID: 11400000, guid: 7a71d5509deab524aa7ba1d2f82ec120, type: 2}
 --- !u!1 &1964517270
 GameObject:
   m_ObjectHideFlags: 0

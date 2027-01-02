@@ -16,7 +16,7 @@ MonoBehaviour:
   _lightAttackSteps:
   - _attackDuration: 1.4
     _bonusAttackDamage: 3
-    _damageMultiplier: 0
+    _damageMultiplier: 1
     _staminaCost: 10
     _hitStartRatio: 0.6
     _hitEndRatio: 1.2
@@ -24,7 +24,7 @@ MonoBehaviour:
     _stepSpeed: 0
   - _attackDuration: 1.033
     _bonusAttackDamage: 4
-    _damageMultiplier: 0
+    _damageMultiplier: 1.2
     _staminaCost: 10
     _hitStartRatio: 0
     _hitEndRatio: 0
@@ -32,7 +32,7 @@ MonoBehaviour:
     _stepSpeed: 0
   - _attackDuration: 1.5
     _bonusAttackDamage: 5
-    _damageMultiplier: 0
+    _damageMultiplier: 1.5
     _staminaCost: 10
     _hitStartRatio: 0
     _hitEndRatio: 0

@@ -34,6 +34,8 @@ public class Player : MonoBehaviour
 
     private IInvincibility _invincibility;
 
+    private ISwordDamage _swordDamage;
+
     private void Awake()
     {
         // 함께 사용해서 따로 빼둠
@@ -57,6 +59,7 @@ public class Player : MonoBehaviour
         _dodgeAnimator = GetComponent<IDodgeAnimator>();
         _attackRequest = GetComponent<IAttackRequest>();
         _attackAnimator = GetComponent<IAttackAnimator>();
+        _swordDamage = GetComponent<ISwordDamage>();
 
         Camera mainCamera = Camera.main;
         if (mainCamera != null)
@@ -146,11 +149,17 @@ public class Player : MonoBehaviour
             return;
         }
 
+        if (_swordDamage == null)
+        {
+            Debug.LogError("ISwordDamage is missing.", this);
+            return;
+        }
+
         _playerLocomotionCalculator = new PlayerLocomotionCalculator(_cameraDirection, _movementData);
 
         _playerContext.Initialize(_moveInput, _cameraDirection, _playerMotor, _movementData, _playerStateMachine, 
             _playerLocomotionCalculator, _staminaConsumer, _sprintInput, _rollRequest, _rollData, _invincibility,
-            _dodgeAnimator, _attackRequest, _attackData, _attackAnimator);
+            _dodgeAnimator, _attackRequest, _attackData, _attackAnimator, _swordDamage);
 
         _playerIdleState = new PlayerIdleState(_playerContext);
         _playerMoveState = new PlayerMoveState(_playerContext);

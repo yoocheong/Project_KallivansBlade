@@ -29,11 +29,13 @@ public class PlayerContext
     public IDodgeAnimator DodgeAnimator { get; private set; }
     public IAttackAnimator AttackAnimator { get; private set; }
 
+    public ISwordDamage SwordDamage { get; private set; }
+
     // 초기화 메서드
     public void Initialize(IMoveInput moveInput, ICameraDirection cameraDirection, PlayerMotor playerMotor, MovementData movementData, 
         PlayerStateMachine playerStateMachine, PlayerLocomotionCalculator playerLocomotionCalculator, IStaminaConsumer staminaConsumer,
         ISprintInput sprintInput, IRollRequest rollRequest, RollData rollData, IInvincibility invincibility, IDodgeAnimator dodgeAnimator,
-        IAttackRequest attackRequest, AttackData attackData, IAttackAnimator attackAnimator)
+        IAttackRequest attackRequest, AttackData attackData, IAttackAnimator attackAnimator, ISwordDamage swordDamage)
     {
         MoveInput = moveInput;
         CameraDirection = cameraDirection;
@@ -50,6 +52,7 @@ public class PlayerContext
         AttackRequest = attackRequest;
         AttackData = attackData;
         AttackAnimator = attackAnimator;
+        SwordDamage = swordDamage;
     }
 
     // 초기화 메서드
